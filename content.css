@@ -1,0 +1,314 @@
+:root {
+  --step-duration: 220ms;
+}
+
+#clippy-cat-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+#clippy-cat {
+  position: fixed;
+  width: 150px;
+  height: 126px;
+  transform: translate(-75px, -63px);
+  pointer-events: none;
+  user-select: none;
+  will-change: top, left, transform;
+}
+
+.cat-shadow {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  bottom: 8px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(40, 35, 31, 0.2);
+  filter: blur(2px);
+}
+
+.cat-tail {
+  position: absolute;
+  width: 64px;
+  height: 18px;
+  right: -16px;
+  top: 64px;
+  border-radius: 12px;
+  transform-origin: 8px 9px;
+  background: linear-gradient(90deg, #8e7a67 0%, #b9a692 45%, #9a8772 100%);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+  will-change: transform;
+}
+
+.cat-torso {
+  position: absolute;
+  left: 24px;
+  top: 52px;
+  width: 98px;
+  height: 46px;
+  border-radius: 30px 28px 24px 26px;
+  background: linear-gradient(155deg, #bca995 0%, #9d8975 100%);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.08);
+}
+
+#clippy-cat.walking .cat-torso {
+  animation: body-bob var(--step-duration) ease-in-out infinite alternate;
+}
+
+.cat-stripe {
+  position: absolute;
+  width: 22px;
+  height: 7px;
+  border-radius: 8px;
+  background: rgba(102, 83, 63, 0.5);
+}
+
+.cat-stripe.s1 {
+  left: 16px;
+  top: 10px;
+  transform: rotate(-8deg);
+}
+
+.cat-stripe.s2 {
+  left: 42px;
+  top: 8px;
+  transform: rotate(6deg);
+}
+
+.cat-stripe.s3 {
+  left: 66px;
+  top: 14px;
+  transform: rotate(-12deg);
+}
+
+.cat-head {
+  position: absolute;
+  left: 18px;
+  top: 20px;
+  width: 82px;
+  height: 68px;
+  border-radius: 42px 40px 34px 36px;
+  background: linear-gradient(150deg, #d6c5b2 0%, #a5917c 100%);
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.08);
+  transform-origin: 50% 55%;
+  will-change: transform;
+}
+
+#clippy-cat.walking .cat-head {
+  animation: body-bob var(--step-duration) ease-in-out infinite alternate;
+}
+
+.cat-ear {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  top: -12px;
+  background: linear-gradient(160deg, #b9a08a 0%, #8f765f 100%);
+}
+
+.cat-ear.left {
+  left: 8px;
+  border-radius: 6px 20px 6px 20px;
+  transform: rotate(-24deg);
+}
+
+.cat-ear.right {
+  right: 8px;
+  border-radius: 20px 6px 20px 6px;
+  transform: rotate(24deg);
+}
+
+.cat-inner-ear {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  left: 6px;
+  top: 8px;
+  border-radius: 3px 10px 3px 10px;
+  background: #d7b7aa;
+  opacity: 0.8;
+}
+
+.cat-muzzle {
+  position: absolute;
+  left: 20px;
+  top: 27px;
+  width: 42px;
+  height: 28px;
+  border-radius: 18px;
+  background: rgba(245, 241, 236, 0.95);
+}
+
+.cat-eye {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  top: 24px;
+  background: #121212;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.cat-eye.left {
+  left: 15px;
+}
+
+.cat-eye.right {
+  right: 15px;
+}
+
+.cat-pupil {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  left: 3px;
+  top: 3px;
+  background: #79de79;
+  will-change: transform;
+}
+
+.cat-nose {
+  position: absolute;
+  left: 36px;
+  top: 39px;
+  width: 10px;
+  height: 7px;
+  border-radius: 50% 50% 70% 70%;
+  background: #7e5a60;
+}
+
+.cat-whiskers {
+  position: absolute;
+  left: 8px;
+  top: 39px;
+  width: 66px;
+  height: 16px;
+}
+
+.cat-whiskers::before,
+.cat-whiskers::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 1px;
+  background: rgba(70, 55, 48, 0.45);
+}
+
+.cat-whiskers::before {
+  left: -2px;
+  top: 5px;
+  transform: rotate(-8deg);
+}
+
+.cat-whiskers::after {
+  right: -2px;
+  top: 8px;
+  transform: rotate(8deg);
+}
+
+.cat-legs {
+  position: absolute;
+  left: 26px;
+  top: 84px;
+  width: 92px;
+  height: 26px;
+}
+
+.cat-leg {
+  position: absolute;
+  width: 16px;
+  height: 22px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #b9a48f, #8c7864);
+  transform-origin: 50% 4px;
+}
+
+.cat-leg::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  bottom: -2px;
+  width: 22px;
+  height: 8px;
+  border-radius: 50%;
+  background: #927e68;
+}
+
+.cat-leg.l1 {
+  left: 2px;
+}
+
+.cat-leg.l2 {
+  left: 24px;
+}
+
+.cat-leg.l3 {
+  left: 50px;
+}
+
+.cat-leg.l4 {
+  left: 72px;
+}
+
+#clippy-cat.walking .cat-leg.l1,
+#clippy-cat.walking .cat-leg.l3 {
+  animation: paw-a var(--step-duration) ease-in-out infinite alternate;
+}
+
+#clippy-cat.walking .cat-leg.l2,
+#clippy-cat.walking .cat-leg.l4 {
+  animation: paw-b var(--step-duration) ease-in-out infinite alternate;
+}
+
+#clippy-cat.facing-right {
+  transform: translate(-75px, -63px) scaleX(-1);
+}
+
+@keyframes paw-a {
+  from {
+    transform: rotate(-12deg) translateY(0);
+  }
+
+  to {
+    transform: rotate(12deg) translateY(-4px);
+  }
+}
+
+@keyframes paw-b {
+  from {
+    transform: rotate(12deg) translateY(-2px);
+  }
+
+  to {
+    transform: rotate(-10deg) translateY(0);
+  }
+}
+
+@keyframes body-bob {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-4px);
+  }
+}
+
+#clippy-cat-bubble {
+  position: fixed;
+  transform: translate(-22px, -132px);
+  min-width: 96px;
+  max-width: 190px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+  font: 600 12px/1.2 Arial, sans-serif;
+  color: #2f2f2f;
+  pointer-events: none;
+}

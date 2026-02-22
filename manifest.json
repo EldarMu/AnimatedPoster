@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "ClippyCat PoC",
+  "version": "0.1.0",
+  "description": "Overlay a Maine Coon-style assistant that looks at the cursor and walks to click targets.",
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["content.css"],
+      "js": ["physics.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>ClippyCat Demo</title>
+    <link rel="stylesheet" href="content.css" />
+    <style>
+      body { font-family: Arial, sans-serif; margin: 0; min-height: 100vh; background: #eef4ff; }
+      .panel { margin: 40px auto; width: 70%; background: white; padding: 20px; border-radius: 12px; }
+      button { margin: 8px 8px 0 0; }
+    </style>
+  </head>
+  <body>
+    <div class="panel">
+      <h1>ClippyCat movement/look PoC</h1>
+      <p>Move the mouse to see gaze tracking. Click anywhere and the cat walks there.</p>
+      <button id="jump">Move to button area</button>
+      <button id="thought">Set thought bubble</button>
+    </div>
+    <script src="physics.js"></script>
+    <script src="content.js"></script>
+    <script>
+      document.getElementById('jump').onclick = () => {
+        window.ClippyCatController.moveToRect(document.querySelector('.panel').getBoundingClientRect());
+      };
+      document.getElementById('thought').onclick = () => {
+        window.ClippyCatController.setThought('Finding best next step');
+      };
+    </script>
+  </body>
+</html>
